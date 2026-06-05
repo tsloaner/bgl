@@ -39,6 +39,27 @@ export default function Layout() {
             <footer className="mt-24 text-center text-[#5C6359]/60 text-sm">
                 <p className="font-semibold text-[#2C4B3B]">Boulder Gets Lit &copy; {new Date().getFullYear()}</p>
                 <p className="mt-1">16 books. 13 readers. Zero consensus.</p>
+                <p className="mt-6 text-[#5C6359]/70">
+                    Built by <span className="font-semibold text-[#2C4B3B]">Thomas Sloan</span>
+                    <span className="mx-2 text-[#5C6359]/40">|</span>
+                    <a
+                        href="https://www.linkedin.com/in/sloanthomas/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[#5C6359] hover:text-[#DE6C4A] transition-colors duration-300"
+                    >
+                        LinkedIn
+                    </a>
+                    <span className="mx-2 text-[#5C6359]/40">|</span>
+                    <a
+                        href="https://sloanthomas.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[#5C6359] hover:text-[#DE6C4A] transition-colors duration-300"
+                    >
+                        Website
+                    </a>
+                </p>
             </footer>
         </div>
     );
