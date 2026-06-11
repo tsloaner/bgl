@@ -9,14 +9,14 @@ export const clubData = {
         { id: "sam", name: "Sam", avatar: "🌵", favBook: "Lonesome Dove", timesHosted: 2 },
         { id: "furlong", name: "Furlong", avatar: "🧙", favBook: "HP and the Goblet of Fire", timesHosted: 2 },
         { id: "annie", name: "Annie", avatar: "✨", favBook: "A Wrinkle in Time", timesHosted: 2 },
-        { id: "nick", name: "Nick", avatar: "🏔️", favBook: "The Prince of Tides", timesHosted: 2 },
-        { id: "judge", name: "Judge", avatar: "⚖️", favBook: "The Pillars of the Earth", timesHosted: 2 },
+        { id: "nick", name: "Nick", avatar: "🏔️", favBook: "The Prince of Tides", timesHosted: 3 },
+        { id: "judge", name: "Judge", avatar: "⚖️", favBook: "The Pillars of the Earth", timesHosted: 3 },
         { id: "thomas", name: "Thomas", avatar: "🐉", favBook: "The Hobbit", timesHosted: 2 },
-        { id: "adrienne", name: "Adrienne", avatar: "🌙", favBook: "The Moon and Sixpence", timesHosted: 1 },
-        { id: "casey", name: "Casey", avatar: "🌊", favBook: "Letting Go", timesHosted: 1 },
-        { id: "matt", name: "Matt", avatar: "🐻", favBook: "Hugh Glass, Mountain Man", timesHosted: 1 },
-        { id: "shay", name: "Shay", avatar: "🌶️", favBook: "The Hot Zone", timesHosted: 1 },
-        { id: "hannah", name: "Hannah", avatar: "🎭", favBook: "The Song of Achilles", timesHosted: 0 },
+        { id: "adrienne", name: "Adrienne", avatar: "🌙", favBook: "The Moon and Sixpence", timesHosted: 2 },
+        { id: "casey", name: "Casey", avatar: "🌊", favBook: "Letting Go", timesHosted: 2 },
+        { id: "matt", name: "Matt", avatar: "🐻", favBook: "Hugh Glass, Mountain Man", timesHosted: 2 },
+        { id: "shay", name: "Shay", avatar: "🌶️", favBook: "The Hot Zone", timesHosted: 2 },
+        { id: "hannah", name: "Hannah", avatar: "🎭", favBook: "The Song of Achilles", timesHosted: 1 },
         { id: "freddie", name: "Freddie", avatar: "🎸", favBook: "Lonesome Dove", timesHosted: 1 },
         { id: "jake", name: "Jake", avatar: "🚀", favBook: "The Hitchhiker's Guide to the Galaxy", timesHosted: 1 },
     ],
@@ -24,6 +24,8 @@ export const clubData = {
     // Alumni members (no longer active but have ratings on record)
     alumni: [
         { id: "laney", name: "Laney", avatar: "📚", favBook: "To Kill a Mockingbird", timesHosted: 1 },
+        { id: "callie", name: "Callie", avatar: "🌻", favBook: "Demon Copperhead", timesHosted: 0 },
+        { id: "louisa", name: "Louisa", avatar: "🍃", favBook: "The Silent Patient", timesHosted: 0 },
     ],
 
     books: [
@@ -55,7 +57,7 @@ export const clubData = {
             ratings: {
                 sam: 7.5, furlong: 7.5, annie: 9.0, nick: 8.5,
                 judge: 7.0, thomas: 8.0, adrienne: 8.0, casey: 8.5,
-                laney: 8.0
+                callie: 8.5, laney: 8.0
             }
         },
         {
@@ -71,7 +73,7 @@ export const clubData = {
             ratings: {
                 sam: 4.0, furlong: 3.0, annie: 3.5, nick: 3.0,
                 thomas: 6.5, adrienne: 3.5, casey: 4.0, matt: 4.0,
-                shay: 3.0
+                shay: 3.0, callie: 4.0
             }
         },
         {
@@ -87,7 +89,7 @@ export const clubData = {
             ratings: {
                 sam: 3.0, furlong: 4.0, annie: 5.0, nick: 3.0,
                 judge: 3.0, thomas: 6.0, adrienne: 1.5, casey: 7.5,
-                matt: 4.5, shay: 6.0, laney: 5.0
+                matt: 4.5, shay: 6.0, callie: 4.0, laney: 5.0
             }
         },
         {
@@ -215,7 +217,7 @@ export const clubData = {
             ratings: {
                 sam: 7.5, furlong: 8.0, nick: 8.5, judge: 8.0,
                 thomas: 7.5, adrienne: 7.5, casey: 7.5, matt: 8.5,
-                shay: 8.0, hannah: 8.5, jake: 7.5
+                shay: 8.0, hannah: 8.5, jake: 7.5, louisa: 8.0
             }
         },
         {
@@ -290,21 +292,48 @@ export const clubData = {
             nickname: "TBD",
             meetingDate: "2026-01-20",
             host: "Adrienne & Nick",
-            location: "Adrienne's house",
+            location: "Adrienne's Place",
             genre: "Historical Fiction",
             ratings: {
                 sam: 7.0, furlong: 9.0, annie: 9.5, nick: 9.0,
-                judge: 8.5, thomas: 8.5, casey: 9.0, matt: 8.0,
-                hannah: 9.0, freddie: 8.0
+                judge: 8.5, thomas: 8.5, adrienne: 8.5, casey: 9.0,
+                matt: 8.0, shay: 7.0, hannah: 9.0, freddie: 8.0
+            }
+        },
+        {
+            id: 18,
+            title: "11/22/63",
+            author: "Stephen King",
+            meetingNumber: 18,
+            nickname: "Full Circle",
+            meetingDate: "2026-03-31",
+            host: "Matt & Shay",
+            location: "Matt & Shay's",
+            genre: "Sci-Fi",
+            ratings: {
+                sam: 6.0, judge: 5.0, adrienne: 6.0, matt: 7.0,
+                hannah: 8.5, freddie: 7.0
+            }
+        },
+        {
+            id: 19,
+            title: "The Silent Patient",
+            author: "Alex Michaelides",
+            meetingNumber: 19,
+            nickname: "TBD",
+            meetingDate: "2026-06-10",
+            host: "Judge",
+            location: "Parkside",
+            genre: "Thriller",
+            ratings: {
+                sam: 6.5, furlong: 8.0, annie: 8.0, judge: 7.5,
+                thomas: 7.5, adrienne: 7.5, casey: 8.5, matt: 7.5,
+                shay: 8.0, hannah: 8.0, louisa: 8.5
             }
         }
     ],
 
-    nextMeeting: {
-        title: "11/22/63",
-        author: "Stephen King",
-        meetingDate: "2026-03-10"
-    }
+    nextMeeting: null
 };
 
 // Helper: compute average rating for a book
@@ -327,4 +356,52 @@ export const getMemberAvgGiven = (memberId, books) => {
     const ratings = books.flatMap(b => b.ratings[memberId] != null ? [b.ratings[memberId]] : []);
     if (!ratings.length) return null;
     return Math.round((ratings.reduce((a, b) => a + b, 0) / ratings.length) * 100) / 100;
+};
+
+// --- Participation helpers (derived purely from ratings) ---
+
+// The meeting-number window a member was reasonably "in the club" for.
+// Active members run from their debut to the latest meeting; alumni stop at
+// their final rating so they aren't penalised for leaving.
+const memberWindow = (memberId, books = clubData.books) => {
+    const meetings = books
+        .filter(b => typeof b.ratings[memberId] === 'number')
+        .map(b => b.meetingNumber);
+    if (!meetings.length) return null;
+    const isActive = clubData.members.some(m => m.id === memberId);
+    const debut = Math.min(...meetings);
+    const lastMeeting = isActive
+        ? Math.max(...books.map(b => b.meetingNumber))
+        : Math.max(...meetings);
+    return { debut, lastMeeting };
+};
+
+// "Read Rate": of the books a member was eligible for, how many did they read?
+export const getMemberReadRate = (memberId, books = clubData.books) => {
+    const win = memberWindow(memberId, books);
+    if (!win) return null;
+    const eligible = books.filter(b => b.meetingNumber >= win.debut && b.meetingNumber <= win.lastMeeting);
+    if (!eligible.length) return null;
+    const read = eligible.filter(b => typeof b.ratings[memberId] === 'number').length;
+    return { read, eligible: eligible.length, rate: read / eligible.length };
+};
+
+// Playful commitment tiers for a read-rate fraction (0–1).
+export const getReadRateTier = (rate) => {
+    if (rate >= 0.9) return { label: 'Devout', color: '#2C4B3B' };
+    if (rate >= 0.75) return { label: 'Reliable', color: '#4B8064' };
+    if (rate >= 0.6) return { label: 'Flaky', color: '#8BAD98' };
+    return { label: 'Here for the Wine', color: '#DE6C4A' };
+};
+
+// "Turnout": of the members who'd joined by this meeting, how many read it?
+export const getBookTurnout = (book, books = clubData.books) => {
+    const N = book.meetingNumber;
+    const everyone = [...clubData.members, ...clubData.alumni];
+    const eligible = everyone.filter(m => {
+        const win = memberWindow(m.id, books);
+        return win && win.debut <= N && win.lastMeeting >= N;
+    }).length;
+    const raters = Object.values(book.ratings).filter(v => typeof v === 'number').length;
+    return { raters, eligible, pct: eligible ? raters / eligible : 0 };
 };

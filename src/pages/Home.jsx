@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { clubData, getAvgRating } from '../data/books';
 import { fetchCover } from '../utils/fetchCover';
 import BookCard from '../components/BookCard';
 import BookModal from '../components/BookModal';
-import { BookOpen, CalendarBlank, Star, Trophy } from '@phosphor-icons/react';
+import { ArrowRight, BookOpen, CalendarBlank, Star, Trophy } from '@phosphor-icons/react';
+
+const fadeUp = {
+    hidden: { opacity: 0, y: 20 },
+    show: (delay = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay, ease: [0.25, 1, 0.5, 1] } }),
+};
 
 export default function Home() {
     const [nextMeetingCover, setNextMeetingCover] = useState(null);
@@ -56,34 +62,50 @@ export default function Home() {
         <div className="w-full max-w-7xl mx-auto flex flex-col gap-16 md:gap-24">
             {/* Hero Section */}
             <section className="flex flex-col items-start mt-8 md:mt-16 w-full">
-                <h1 className="font-display text-4xl md:text-6xl lg:text-7xl text-[#2C4B3B] leading-none tracking-tight mb-6 whitespace-nowrap">
+                <motion.h1
+                    className="font-display text-4xl md:text-6xl lg:text-7xl text-[#2C4B3B] leading-none tracking-tight mb-6 whitespace-nowrap"
+                    variants={fadeUp} initial="hidden" animate="show" custom={0}
+                >
                     Boulder Gets <span className="text-[#DE6C4A]">Lit</span>
-                </h1>
-                <p className="text-xl md:text-2xl text-[#5C6359] max-w-2xl font-medium">
+                </motion.h1>
+                <motion.p
+                    className="text-xl md:text-2xl text-[#5C6359] max-w-2xl font-medium"
+                    variants={fadeUp} initial="hidden" animate="show" custom={0.1}
+                >
                     {totalBooks} books. {clubData.members.length} readers. Zero consensus.
-                </p>
+                </motion.p>
             </section>
 
             {/* Stats Bar */}
             <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 w-full">
-                <div className="relative bg-white p-8 rounded-3xl border border-[#5C6359]/10 magnetic-shadow flex flex-col justify-end min-h-[160px]">
+                <motion.div
+                    className="relative bg-white p-8 rounded-3xl border border-[#5C6359]/10 magnetic-shadow flex flex-col justify-end min-h-[160px]"
+                    variants={fadeUp} initial="hidden" animate="show" custom={0.2}
+                >
                     <BookOpen weight="fill" className="text-[#2C4B3B] text-2xl absolute top-6 right-6" />
                     <span className="text-5xl font-display text-[#2C4B3B] mb-2">{totalBooks}</span>
                     <span className="text-xs font-semibold text-[#5C6359] uppercase tracking-wider">Books Read</span>
-                </div>
-                <div className="relative bg-[#2C4B3B] p-8 rounded-3xl border border-white/10 magnetic-shadow flex flex-col justify-end min-h-[160px]">
+                </motion.div>
+                <motion.div
+                    className="relative bg-[#2C4B3B] p-8 rounded-3xl border border-white/10 magnetic-shadow flex flex-col justify-end min-h-[160px]"
+                    variants={fadeUp} initial="hidden" animate="show" custom={0.3}
+                >
                     <Star weight="fill" className="text-[#DE6C4A] text-2xl absolute top-6 right-6" />
                     <span className="text-5xl font-display text-white mb-2">{allTimeAvg}</span>
                     <span className="text-xs font-semibold text-[#F8F6F0]/70 uppercase tracking-wider">Club Average</span>
-                </div>
-                <div className="relative bg-white p-8 rounded-3xl border border-[#5C6359]/10 magnetic-shadow flex flex-col justify-end min-h-[160px]">
+                </motion.div>
+                <motion.div
+                    className="relative bg-white p-8 rounded-3xl border border-[#5C6359]/10 magnetic-shadow flex flex-col justify-end min-h-[160px]"
+                    variants={fadeUp} initial="hidden" animate="show" custom={0.4}
+                >
                     <Trophy weight="fill" className="text-[#DE6C4A] text-2xl absolute top-6 right-6" />
                     <span className="text-3xl font-display text-[#2C4B3B] leading-none mb-2 line-clamp-2">{topGenre}</span>
                     <span className="text-xs font-semibold text-[#5C6359] uppercase tracking-wider mt-auto">Top Genre</span>
-                </div>
+                </motion.div>
             </section>
 
             {/* Next Meeting */}
+            {nextMeeting && (
             <section className="w-full">
 
                 {/* Next Meeting */}
@@ -131,16 +153,20 @@ export default function Home() {
 
 
             </section>
+            )}
 
             {/* Recent Reads Strip */}
             <section className="flex flex-col gap-8 w-full">
                 <div className="flex items-end justify-between px-2">
                     <h2 className="text-4xl md:text-5xl font-display text-[#2C4B3B]">Recent Reads</h2>
+                    <span className="sm:hidden flex items-center gap-1 text-xs font-semibold text-[#5C6359]/50 pb-1">
+                        swipe <ArrowRight size={11} weight="bold" />
+                    </span>
                 </div>
                 {/* Horizontal scroll snapping trick */}
                 <div className="flex gap-4 sm:gap-6 overflow-x-auto pb-8 snap-x w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -mx-4 sm:-mx-8 px-4 sm:px-8" style={{ scrollbarWidth: 'none' }}>
                     {recentReads.map(b => (
-                        <div key={b.id} className="w-[75vw] sm:w-[320px] shrink-0 snap-start">
+                        <div key={b.id} className="w-[72vw] sm:w-[320px] shrink-0 snap-start">
                             <BookCard book={b} onClick={() => setSelectedBook(b)} />
                         </div>
                     ))}
@@ -148,7 +174,9 @@ export default function Home() {
                 </div>
             </section>
 
-            {selectedBook && <BookModal book={selectedBook} onClose={() => setSelectedBook(null)} />}
+            <AnimatePresence>
+                {selectedBook && <BookModal key={selectedBook.id} book={selectedBook} onClose={() => setSelectedBook(null)} />}
+            </AnimatePresence>
         </div>
     );
 }

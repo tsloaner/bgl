@@ -1,16 +1,16 @@
 const coverCache = {};
 
-const STORAGE_PREFIX = 'bgl_cover:';
+const STORAGE_PREFIX = 'bgl_cover_v2:';
 
 function readStorage(key) {
     try {
-        const val = sessionStorage.getItem(STORAGE_PREFIX + key);
+        const val = localStorage.getItem(STORAGE_PREFIX + key);
         return val === null ? undefined : val === 'null' ? null : val;
     } catch { return undefined; }
 }
 
 function writeStorage(key, value) {
-    try { sessionStorage.setItem(STORAGE_PREFIX + key, value ?? 'null'); } catch { /* unavailable */ }
+    try { localStorage.setItem(STORAGE_PREFIX + key, value ?? 'null'); } catch { /* unavailable */ }
 }
 
 export const fetchCover = async (title, author) => {

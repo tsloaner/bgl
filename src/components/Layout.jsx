@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { BookOpen, ChartPieSlice, Users, Fire } from '@phosphor-icons/react';
+import { clubData } from '../data/books';
 
 const NavItem = ({ to, icon: Icon, label }) => (
     <NavLink
@@ -38,7 +39,7 @@ export default function Layout() {
             {/* Footer */}
             <footer className="mt-24 text-center text-[#5C6359]/60 text-sm">
                 <p className="font-semibold text-[#2C4B3B]">Boulder Gets Lit &copy; {new Date().getFullYear()}</p>
-                <p className="mt-1">16 books. 13 readers. Zero consensus.</p>
+                <p className="mt-1">{clubData.books.length} books. {clubData.members.length} readers. Zero consensus.</p>
                 <p className="mt-6 text-[#5C6359]/70">
                     Built by <span className="font-semibold text-[#2C4B3B]">Thomas Sloan</span>
                     <span className="mx-2 text-[#5C6359]/40">|</span>

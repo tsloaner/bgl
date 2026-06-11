@@ -1,5 +1,6 @@
+import { motion } from 'framer-motion';
 import { X, TrendUp, TrendDown } from '@phosphor-icons/react';
-import { getAvgRating } from '../data/books';
+import { getAvgRating, getMemberReadRate, getReadRateTier } from '../data/books';
 
 export default function MemberModal({ member, books, isAlumni = false, onClose }) {
     if (!member) return null;
@@ -17,6 +18,8 @@ export default function MemberModal({ member, books, isAlumni = false, onClose }
 
     const ratersCount = memberRatings.length;
     const avgGiven = ratersCount > 0 ? (memberRatings.reduce((a, b) => a + b.score, 0) / ratersCount).toFixed(2) : '-';
+    const readRate = !isAlumni ? getMemberReadRate(member.id, books) : null;
+    const readTier = readRate ? getReadRateTier(readRate.rate) : null;
 
     // Sort ratings by score to find high/low
     const sortedByScore = [...memberRatings].sort((a, b) => b.score - a.score);
@@ -29,9 +32,20 @@ export default function MemberModal({ member, books, isAlumni = false, onClose }
     }, { difference: 0 });
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12 overflow-y-auto bg-[#2C4B3B]/40 backdrop-blur-sm" onClick={onClose}>
-            <div
+        <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12 overflow-y-auto bg-[#2C4B3B]/40 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+        >
+            <motion.div
                 className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[90vh]"
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 onClick={e => e.stopPropagation()}
             >
                 <button
@@ -58,6 +72,11 @@ export default function MemberModal({ member, books, isAlumni = false, onClose }
                             {member.timesHosted > 0 && (
                                 <span className="px-3 py-1.5 bg-white border border-[#5C6359]/10 rounded-lg text-xs sm:text-sm font-semibold text-[#2C4B3B] whitespace-nowrap">
                                     🏠 Hosted {member.timesHosted} Times
+                                </span>
+                            )}
+                            {readRate && (
+                                <span className="px-3 py-1.5 bg-white border rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap" style={{ color: readTier.color, borderColor: `${readTier.color}33` }}>
+                                    📖 {Math.round(readRate.rate * 100)}% Read Rate · {readTier.label}
                                 </span>
                             )}
                         </div>
@@ -158,7 +177,7 @@ export default function MemberModal({ member, books, isAlumni = false, onClose }
                     </div>
 
                 </div>
-            </div>
-        </div>
+            </motion.div>
+        </motion.div>
     );
 }

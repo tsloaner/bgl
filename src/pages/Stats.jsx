@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { clubData, getAvgRating, getMemberAvgGiven } from '../data/books';
+import { motion } from 'framer-motion';
+import { clubData, getAvgRating, getMemberAvgGiven, getMemberReadRate, getReadRateTier } from '../data/books';
 import {
     BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
     LineChart, Line, ReferenceLine, CartesianGrid, LabelList
@@ -121,6 +122,15 @@ export default function Stats() {
         }))
         .sort((a, b) => b.avg - a.avg);
 
+    // 7b. The Accountability Report (who actually does the reading)
+    const readRateData = clubData.members
+        .map(m => {
+            const rr = getMemberReadRate(m.id);
+            return rr ? { name: m.name, ...rr, tier: getReadRateTier(rr.rate) } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.rate - a.rate || b.eligible - a.eligible);
+
     // 8. The Oracle (closest to club avg)
     const oracleStats = clubData.members.map(m => {
         const rated = clubData.books.filter(b => b.ratings[m.id] !== undefined);
@@ -157,7 +167,13 @@ export default function Stats() {
             {/* Charts Grid */}
             <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-                {/* Chart 1: Ratings Over Time — full width, pinned to top */}
+                {/* ── About the Books ─────────────────────────────── */}
+                <div className="lg:col-span-2 flex items-center gap-6 pt-2">
+                    <h2 className="font-display text-2xl text-[#2C4B3B] whitespace-nowrap">About the Books</h2>
+                    <div className="flex-1 h-px bg-[#5C6359]/10" />
+                </div>
+
+                {/* Ratings Over Time — full width */}
                 <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow lg:col-span-2">
                     <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">Ratings Over Time</h3>
                     <p className="text-sm text-[#5C6359] mb-8">Average club rating per meeting. Dashed line is the all-time average.</p>
@@ -182,28 +198,7 @@ export default function Stats() {
                     </div>
                 </div>
 
-                {/* Chart 2: Critic Spectrum */}
-                <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow">
-                    <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">The Critic Spectrum</h3>
-                    <p className="text-sm text-[#5C6359] mb-8">All-time average rating given. <span className="text-[#DE6C4A] font-bold">Harsh &larr;</span> vs <span className="text-[#2C4B3B] font-bold">&rarr; Easy</span></p>
-                    <div className="h-[400px] w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={criticData} layout="vertical" margin={{ top: 0, right: 30, left: 40, bottom: 0 }}>
-                                <CartesianGrid horizontal={false} vertical={true} stroke="#5C6359" strokeOpacity={0.07} />
-                                <XAxis type="number" domain={[0, 10]} hide />
-                                <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: '#2C4B3B', fontWeight: 600 }} />
-                                <Tooltip content={<CustomTooltip />} cursor={{ fill: '#5C6359', opacity: 0.05 }} />
-                                <Bar dataKey="avg" radius={[0, 10, 10, 0]} barSize={20}>
-                                    {criticData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={index < 4 ? '#DE6C4A' : '#2C4B3B'} />
-                                    ))}
-                                </Bar>
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </div>
-                </div>
-
-                {/* Chart 3: The Verdict */}
+                {/* The Verdict */}
                 <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow overflow-hidden">
                     <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">The Verdict</h3>
                     <div className="flex items-center justify-between mb-8">
@@ -242,7 +237,7 @@ export default function Stats() {
                     </div>
                 </div>
 
-                {/* Chart 4: What We're Into */}
+                {/* What We're Into */}
                 <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow">
                     <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">What We're Into</h3>
                     <p className="text-sm text-[#5C6359] mb-8">Average club rating by genre, ranked.</p>
@@ -269,34 +264,59 @@ export default function Stats() {
                     </div>
                 </div>
 
-                {/* Chart 5: Host Rankings */}
-                <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow">
-                    <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">Host Rankings</h3>
-                    <p className="text-sm text-[#5C6359] mb-6">Ranked by average club rating of their book picks.</p>
-                    <div className="space-y-3">
-                        {hostRankings.map((host, index) => {
-                            const barColor = host.avg >= 8 ? '#2C4B3B' : host.avg >= 7 ? '#4B8064' : host.avg >= 6.5 ? '#8BAD98' : '#DE6C4A';
-                            return (
-                                <div key={host.name} className="flex items-center gap-3">
-                                    <span className="w-6 text-base text-center shrink-0">
-                                        {index < 3 ? medals[index] : <span className="text-xs font-bold text-[#5C6359]">{index + 1}</span>}
-                                    </span>
-                                    <span className="w-16 text-sm font-semibold text-[#2C4B3B] truncate shrink-0">{host.name}</span>
-                                    <div className="flex-1 h-3 bg-[#5C6359]/10 rounded-full overflow-hidden">
-                                        <div
-                                            className="h-full rounded-full transition-all duration-700"
-                                            style={{ width: `${(host.avg / 10) * 100}%`, backgroundColor: barColor }}
-                                        />
-                                    </div>
-                                    <span className="w-10 text-sm font-bold text-right shrink-0" style={{ color: barColor }}>{host.avg.toFixed(2)}</span>
-                                </div>
-                            );
-                        })}
-                    </div>
-                    <p className="text-[10px] text-[#5C6359] mt-6 uppercase tracking-wider font-semibold">Co-hosts credited individually</p>
+                {/* ── About the People ────────────────────────────── */}
+                <div className="lg:col-span-2 flex items-center gap-6 pt-6">
+                    <h2 className="font-display text-2xl text-[#2C4B3B] whitespace-nowrap">About the People</h2>
+                    <div className="flex-1 h-px bg-[#5C6359]/10" />
                 </div>
 
-                {/* Chart 7: The Oracle */}
+                {/* The Accountability Report */}
+                <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow">
+                    <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">The Accountability Report</h3>
+                    <p className="text-sm text-[#5C6359] mb-6">Who's done their homework? <span className="text-[#2C4B3B] font-bold">Devout</span> vs <span className="text-[#DE6C4A] font-bold">Here for the Wine</span>.</p>
+                    <div className="space-y-3">
+                        {readRateData.map((member, index) => (
+                            <div key={member.name} className="flex items-center gap-3">
+                                <span className="w-5 text-xs font-bold text-[#5C6359] text-center shrink-0">{index + 1}</span>
+                                <span className="w-16 text-sm font-semibold text-[#2C4B3B] truncate shrink-0">{member.name}</span>
+                                <div className="flex-1 h-3 bg-[#5C6359]/10 rounded-full overflow-hidden">
+                                    <motion.div
+                                        className="h-full rounded-full"
+                                        initial={{ width: 0 }}
+                                        animate={{ width: `${member.rate * 100}%` }}
+                                        transition={{ duration: 0.7, delay: index * 0.04, ease: [0.25, 1, 0.5, 1] }}
+                                        style={{ backgroundColor: member.tier.color }}
+                                    />
+                                </div>
+                                <span className="w-9 text-sm font-bold text-right shrink-0" style={{ color: member.tier.color }}>{Math.round(member.rate * 100)}%</span>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-[10px] text-[#5C6359] mt-6 uppercase tracking-wider font-semibold">Counted from each member's first meeting onward · Active roster only</p>
+                </div>
+
+                {/* The Critic Spectrum */}
+                <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow">
+                    <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">The Critic Spectrum</h3>
+                    <p className="text-sm text-[#5C6359] mb-8">All-time average rating given. <span className="text-[#DE6C4A] font-bold">Harsh &larr;</span> vs <span className="text-[#2C4B3B] font-bold">&rarr; Easy</span></p>
+                    <div className="h-[400px] w-full">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart data={criticData} layout="vertical" margin={{ top: 0, right: 30, left: 40, bottom: 0 }}>
+                                <CartesianGrid horizontal={false} vertical={true} stroke="#5C6359" strokeOpacity={0.07} />
+                                <XAxis type="number" domain={[0, 10]} hide />
+                                <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: '#2C4B3B', fontWeight: 600 }} />
+                                <Tooltip content={<CustomTooltip />} cursor={{ fill: '#5C6359', opacity: 0.05 }} />
+                                <Bar dataKey="avg" radius={[0, 10, 10, 0]} barSize={20}>
+                                    {criticData.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={entry.avg < overallAvg ? '#DE6C4A' : '#2C4B3B'} />
+                                    ))}
+                                </Bar>
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </div>
+                </div>
+
+                {/* The Oracle */}
                 <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow">
                     <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">The Oracle</h3>
                     <p className="text-sm text-[#5C6359] mb-6">Whose ratings best predict the club's average? Lower deviation = closer to the hive mind.</p>
@@ -311,9 +331,12 @@ export default function Stats() {
                                     </span>
                                     <span className="w-16 text-sm font-semibold text-[#2C4B3B] truncate shrink-0">{member.name}</span>
                                     <div className="flex-1 h-3 bg-[#5C6359]/10 rounded-full overflow-hidden">
-                                        <div
-                                            className="h-full rounded-full transition-all duration-700"
-                                            style={{ width: `${accuracy * 100}%`, backgroundColor: barColor }}
+                                        <motion.div
+                                            className="h-full rounded-full"
+                                            initial={{ width: 0 }}
+                                            animate={{ width: `${accuracy * 100}%` }}
+                                            transition={{ duration: 0.7, delay: index * 0.05, ease: [0.25, 1, 0.5, 1] }}
+                                            style={{ backgroundColor: barColor }}
                                         />
                                     </div>
                                     <span className="w-16 text-xs font-bold text-right shrink-0" style={{ color: barColor }}>±{member.avgDev.toFixed(2)} pts</span>
@@ -324,7 +347,37 @@ export default function Stats() {
                     <p className="text-[10px] text-[#5C6359] mt-6 uppercase tracking-wider font-semibold">Min. 3 books rated to qualify</p>
                 </div>
 
-                {/* Chart 8: The Bell Curve — paired with The Oracle */}
+                {/* Host Rankings */}
+                <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow">
+                    <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">Host Rankings</h3>
+                    <p className="text-sm text-[#5C6359] mb-6">Ranked by average club rating of their book picks.</p>
+                    <div className="space-y-3">
+                        {hostRankings.map((host, index) => {
+                            const barColor = host.avg >= 8 ? '#2C4B3B' : host.avg >= 7 ? '#4B8064' : host.avg >= 6.5 ? '#8BAD98' : '#DE6C4A';
+                            return (
+                                <div key={host.name} className="flex items-center gap-3">
+                                    <span className="w-6 text-base text-center shrink-0">
+                                        {index < 3 ? medals[index] : <span className="text-xs font-bold text-[#5C6359]">{index + 1}</span>}
+                                    </span>
+                                    <span className="w-16 text-sm font-semibold text-[#2C4B3B] truncate shrink-0">{host.name}</span>
+                                    <div className="flex-1 h-3 bg-[#5C6359]/10 rounded-full overflow-hidden">
+                                        <motion.div
+                                            className="h-full rounded-full"
+                                            initial={{ width: 0 }}
+                                            animate={{ width: `${(host.avg / 10) * 100}%` }}
+                                            transition={{ duration: 0.7, delay: index * 0.05, ease: [0.25, 1, 0.5, 1] }}
+                                            style={{ backgroundColor: barColor }}
+                                        />
+                                    </div>
+                                    <span className="w-10 text-sm font-bold text-right shrink-0" style={{ color: barColor }}>{host.avg.toFixed(2)}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                    <p className="text-[10px] text-[#5C6359] mt-6 uppercase tracking-wider font-semibold">Co-hosts credited individually</p>
+                </div>
+
+                {/* The Bell Curve */}
                 <div className="bg-white p-6 md:p-8 rounded-[2.5rem] border border-[#5C6359]/10 magnetic-shadow">
                     <h3 className="text-2xl font-display text-[#2C4B3B] mb-2">The Bell Curve</h3>
                     <p className="text-sm text-[#5C6359] mb-8">Histogram of every rating ever given. Each bar = one point on the 1–10 scale.</p>

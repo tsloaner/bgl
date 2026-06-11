@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { MagnifyingGlass, Funnel, SortAscending, CalendarBlank } from '@phosphor-icons/react';
 import { clubData, getAvgRating } from '../data/books';
 import BookCard from '../components/BookCard';
@@ -14,7 +15,7 @@ export default function Books() {
     const [yearFilter, setYearFilter] = useState('All');
 
     const genres = ['All', ...new Set(clubData.books.map(b => b.genre))].sort();
-    const years = ['All', '2024', '2025'];
+    const years = ['All', ...new Set(clubData.books.map(b => new Date(b.meetingDate + 'T00:00:00Z').getFullYear().toString()))].sort();
 
     const filteredBooks = useMemo(() => {
         return clubData.books.filter(b => {
@@ -107,9 +108,17 @@ export default function Books() {
             {/* Grid */}
             {filteredBooks.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 min-h-[50vh]">
-                    {filteredBooks.map(book => (
-                        <BookCard key={book.id} book={book} onClick={() => setSelectedBook(book)} />
+                    {filteredBooks.map((book, index) => (
+                        <motion.div
+                            key={book.id}
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.2), ease: [0.25, 1, 0.5, 1] }}
+                        >
+                            <BookCard book={book} onClick={() => setSelectedBook(book)} />
+                        </motion.div>
                     ))}
+
                 </div>
             ) : (
                 <div className="w-full flex flex-col items-center justify-center p-12 md:p-24 border border-dashed border-[#5C6359]/20 rounded-3xl text-center gap-4 min-h-[50vh]">
@@ -119,7 +128,9 @@ export default function Books() {
                 </div>
             )}
 
-            {selectedBook && <BookModal book={selectedBook} onClose={() => setSelectedBook(null)} />}
+            <AnimatePresence>
+                {selectedBook && <BookModal key={selectedBook.id} book={selectedBook} onClose={() => setSelectedBook(null)} />}
+            </AnimatePresence>
         </div>
     );
 }

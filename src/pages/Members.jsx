@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { clubData } from '../data/books';
 import MemberCard from '../components/MemberCard';
 import MemberModal from '../components/MemberModal';
@@ -12,7 +13,7 @@ export default function Members() {
             {/* Header */}
             <div className="flex flex-col gap-4">
                 <h1 className="font-display text-5xl md:text-7xl text-[#2C4B3B] uppercase tracking-tighter">The Roster</h1>
-                <p className="text-[#5C6359] text-xl">The 13 readers responsible for this data.</p>
+                <p className="text-[#5C6359] text-xl">The {clubData.members.length} readers responsible for this data.</p>
             </div>
 
             {/* Active Members Grid */}
@@ -39,14 +40,17 @@ export default function Members() {
                 </div>
             </section>
 
-            {selectedMember && (
-                <MemberModal
-                    member={selectedMember}
-                    books={clubData.books}
-                    isAlumni={selectedMember.isAlumni}
-                    onClose={() => setSelectedMember(null)}
-                />
-            )}
+            <AnimatePresence>
+                {selectedMember && (
+                    <MemberModal
+                        key={selectedMember.id}
+                        member={selectedMember}
+                        books={clubData.books}
+                        isAlumni={selectedMember.isAlumni}
+                        onClose={() => setSelectedMember(null)}
+                    />
+                )}
+            </AnimatePresence>
         </div>
     );
 }

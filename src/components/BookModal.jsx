@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { X, CalendarBlank, MapPin, User, Tag } from '@phosphor-icons/react';
-import { getAvgRating } from '../data/books';
+import { getAvgRating, getBookTurnout } from '../data/books';
 import { fetchCover } from '../utils/fetchCover';
 import { clubData } from '../data/books';
 
@@ -20,7 +21,7 @@ export default function BookModal({ book, onClose }) {
     if (!book) return null;
 
     const avgRating = getAvgRating(book);
-    const raterCount = Object.values(book.ratings).filter(v => typeof v === 'number').length;
+    const turnout = getBookTurnout(book);
 
     // "Vibe descriptor"
     let vibe = "Needs Ratings";
@@ -50,9 +51,20 @@ export default function BookModal({ book, onClose }) {
     const formattedDate = new Date(book.meetingDate).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12 overflow-y-auto bg-[#2C4B3B]/40 backdrop-blur-sm" onClick={onClose}>
-            <div
+        <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12 overflow-y-auto bg-[#2C4B3B]/40 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+        >
+            <motion.div
                 className="relative w-full max-w-4xl bg-[#F8F6F0] rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row my-auto"
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 onClick={e => e.stopPropagation()}
             >
                 <button
@@ -160,10 +172,13 @@ export default function BookModal({ book, onClose }) {
                             </div>
                         )}
 
-                        <p className="text-xs text-[#5C6359] text-center">Rated by {raterCount} members.</p>
+                        <p className="text-xs text-[#5C6359] text-center">
+                            Turnout: {turnout.raters} of {turnout.eligible} who'd joined read it
+                            <span className="text-[#5C6359]/60"> ({Math.round(turnout.pct * 100)}%)</span>
+                        </p>
                     </div>
                 </div>
-            </div>
-        </div>
+            </motion.div>
+        </motion.div>
     );
 }

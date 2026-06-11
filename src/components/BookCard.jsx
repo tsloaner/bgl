@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Star, UsersThree, CalendarBlank, Tag } from '@phosphor-icons/react';
-import { getAvgRating } from '../data/books';
+import { Star, UsersThree, CalendarBlank, Tag, ArrowRight } from '@phosphor-icons/react';
+import { getAvgRating, getBookTurnout } from '../data/books';
 import { fetchCover } from '../utils/fetchCover';
 
 export default function BookCard({ book, onClick }) {
@@ -8,7 +8,7 @@ export default function BookCard({ book, onClick }) {
     const [loading, setLoading] = useState(true);
 
     const avgRating = getAvgRating(book);
-    const raterCount = Object.values(book.ratings).filter(v => typeof v === 'number').length;
+    const turnout = getBookTurnout(book);
 
     const getRatingStyle = (rating) => {
         if (rating >= 8) return { bg: '#2C4B3B', color: '#ffffff', starColor: '#ffffff' };
@@ -37,7 +37,7 @@ export default function BookCard({ book, onClick }) {
     return (
         <div
             onClick={onClick}
-            className={`group relative flex flex-col bg-white rounded-2xl p-4 gap-4 magnetic-shadow border border-[#5C6359]/10 transition-all duration-300 ${onClick ? 'cursor-pointer hover:-translate-y-1' : ''}`}
+            className={`group relative flex flex-col bg-white rounded-2xl p-4 gap-4 magnetic-shadow border border-[#5C6359]/10 transition-all duration-300 ${onClick ? 'cursor-pointer hover:-translate-y-1 active:scale-[0.98] active:shadow-none' : ''}`}
         >
             {/* Cover Image Container */}
             <div className="relative w-full aspect-[2/3] rounded-xl overflow-hidden bg-[#F8F6F0] border border-[#5C6359]/5 shrink-0">
@@ -94,7 +94,10 @@ export default function BookCard({ book, onClick }) {
                     </div>
                     <div className="text-xs text-[#5C6359] flex items-center gap-1 mt-1">
                         <UsersThree weight="fill" className="text-[#5C6359]/60 text-lg" />
-                        <span>{raterCount} raters</span>
+                        <span>{turnout.raters} of {turnout.eligible} read it</span>
+                        {onClick && (
+                            <ArrowRight size={11} weight="bold" className="ml-auto text-[#5C6359]/30 group-hover:text-[#DE6C4A] transition-colors duration-200" />
+                        )}
                     </div>
                 </div>
             </div>
