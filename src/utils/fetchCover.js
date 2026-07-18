@@ -1,3 +1,5 @@
+import coverManifest from '../data/covers.json';
+
 const coverCache = {};
 
 const STORAGE_PREFIX = 'bgl_cover_v2:';
@@ -15,6 +17,12 @@ function writeStorage(key, value) {
 
 export const fetchCover = async (title, author) => {
     const key = `${title}-${author}`;
+
+    // Self-hosted cover (or a definitive "no cover exists") from the build-time
+    // manifest — run `npm run fetch-covers` after adding a book to refresh it.
+    if (key in coverManifest) return coverManifest[key];
+
+    // Fallback for books not yet in the manifest: fetch from OpenLibrary at runtime
     if (coverCache[key] !== undefined) return coverCache[key];
 
     const stored = readStorage(key);
@@ -27,8 +35,8 @@ export const fetchCover = async (title, author) => {
         const q = `title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}&limit=1&fields=cover_i`;
         const res = await fetch(`https://openlibrary.org/search.json?${q}`);
         if (!res.ok) {
+            // Transient failure (rate limit, outage): remember for this session only
             coverCache[key] = null;
-            writeStorage(key, null);
             return null;
         }
         const data = await res.json();

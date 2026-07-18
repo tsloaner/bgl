@@ -1,4 +1,5 @@
 import { useEffect, lazy, Suspense } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -15,6 +16,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
@@ -24,7 +26,7 @@ export default function App() {
           <Route path="stats" element={
             <Suspense fallback={
               <div className="w-full flex items-center justify-center min-h-[50vh]">
-                <div className="text-[#5C6359] font-display text-2xl animate-pulse">Loading the data...</div>
+                <div className="text-bgl-muted font-display text-2xl animate-pulse">Loading the data...</div>
               </div>
             }>
               <Stats />
@@ -34,5 +36,6 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </MotionConfig>
   );
 }

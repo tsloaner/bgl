@@ -5,6 +5,8 @@
   --font-body: "Outfit", sans-serif;
 
   --color-bgl-green: #2C4B3B;
+  --color-bgl-green-mid: #4B8064;
+  --color-bgl-sage: #8BAD98;
   --color-bgl-cream: #F8F6F0;
   --color-bgl-orange: #DE6C4A;
   --color-bgl-text: #222222;
@@ -32,10 +34,11 @@
   }
 }
 
+/* Reduced motion: gentler, not zero — keep color/opacity feedback, drop movement */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition-property: color, background-color, border-color, opacity, box-shadow !important;
   }
 }
 
