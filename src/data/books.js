@@ -1,5 +1,6 @@
 // src/data/books.js
-// To add a new book: copy the object structure below, fill in the fields, and push to git.
+// To add a new book: copy the object structure below, fill in the fields,
+// run `npm run fetch-covers` to grab its cover, and push to git.
 
 export const clubData = {
     clubName: "Boulder Gets Lit",

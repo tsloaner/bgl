@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { BookOpen, ChartPieSlice, Users, Fire } from '@phosphor-icons/react';
 import { clubData } from '../data/books';
 
@@ -6,23 +7,33 @@ const NavItem = ({ to, icon: Icon, label }) => (
     <NavLink
         to={to}
         className={({ isActive }) =>
-            `flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 ${isActive
-                ? 'bg-[#2C4B3B] text-[#F8F6F0]'
-                : 'text-[#5C6359] hover:bg-[#2C4B3B]/10 hover:text-[#2C4B3B]'
-            }`
+            `relative flex items-center gap-2 px-4 py-2 rounded-full transition-colors duration-300 ${isActive ? '' : 'hover:bg-bgl-green/10'}`
         }
     >
-        <Icon weight="bold" />
-        <span className="font-semibold text-sm hidden sm:block">{label}</span>
+        {({ isActive }) => (
+            <>
+                {isActive && (
+                    <motion.span
+                        layoutId="nav-active-pill"
+                        className="absolute inset-0 bg-bgl-green rounded-full"
+                        transition={{ type: 'spring', duration: 0.5, bounce: 0.15 }}
+                    />
+                )}
+                <span className={`relative z-10 flex items-center gap-2 transition-colors duration-300 ${isActive ? 'text-bgl-cream' : 'text-bgl-muted'}`}>
+                    <Icon weight="bold" />
+                    <span className="font-semibold text-sm hidden sm:block">{label}</span>
+                </span>
+            </>
+        )}
     </NavLink>
 );
 
 export default function Layout() {
     return (
-        <div className="min-h-[100dvh] flex flex-col pt-24 pb-12 px-4 sm:px-8 max-w-[1400px] mx-auto relative overflow-hidden">
+        <div className="min-h-[100dvh] flex flex-col pt-24 pb-12 px-4 sm:px-8 max-w-[1400px] mx-auto relative overflow-x-clip">
 
             {/* Floating Navigation */}
-            <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+            <nav aria-label="Primary" className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
                 <div className="liquid-glass flex items-center p-2 rounded-full gap-2 whitespace-nowrap">
                     <NavItem to="/" icon={Fire} label="Home" />
                     <NavItem to="/books" icon={BookOpen} label="Books" />
@@ -37,26 +48,26 @@ export default function Layout() {
             </main>
 
             {/* Footer */}
-            <footer className="mt-24 text-center text-[#5C6359]/60 text-sm">
-                <p className="font-semibold text-[#2C4B3B]">Boulder Gets Lit &copy; {new Date().getFullYear()}</p>
+            <footer className="mt-24 text-center text-bgl-muted/60 text-sm">
+                <p className="font-semibold text-bgl-green">Boulder Gets Lit &copy; {new Date().getFullYear()}</p>
                 <p className="mt-1">{clubData.books.length} books. {clubData.members.length} readers. Zero consensus.</p>
-                <p className="mt-6 text-[#5C6359]/70">
-                    Built by <span className="font-semibold text-[#2C4B3B]">Thomas Sloan</span>
-                    <span className="mx-2 text-[#5C6359]/40">|</span>
+                <p className="mt-6 text-bgl-muted/70">
+                    Built by <span className="font-semibold text-bgl-green">Thomas Sloan</span>
+                    <span className="mx-2 text-bgl-muted/40">|</span>
                     <a
                         href="https://www.linkedin.com/in/sloanthomas/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-[#5C6359] hover:text-[#DE6C4A] transition-colors duration-300"
+                        className="font-medium text-bgl-muted hover:text-bgl-orange transition-colors duration-300"
                     >
                         LinkedIn
                     </a>
-                    <span className="mx-2 text-[#5C6359]/40">|</span>
+                    <span className="mx-2 text-bgl-muted/40">|</span>
                     <a
                         href="https://sloanthomas.com/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-[#5C6359] hover:text-[#DE6C4A] transition-colors duration-300"
+                        className="font-medium text-bgl-muted hover:text-bgl-orange transition-colors duration-300"
                     >
                         Website
                     </a>
