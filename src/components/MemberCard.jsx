@@ -48,10 +48,12 @@ export default function MemberCard({ member, books, isAlumni = false, onClick })
                 </div>
             )}
 
-            <div className="mt-5 pt-4 border-t border-bgl-muted/10">
-                <p className="text-[10px] text-bgl-muted uppercase tracking-wider font-semibold mb-1">Favorite Book</p>
-                <p className="text-sm text-bgl-green italic line-clamp-1" title={member.favBook}>"{member.favBook}"</p>
-            </div>
+            {member.favBook && (
+                <div className="mt-5 pt-4 border-t border-bgl-muted/10">
+                    <p className="text-[10px] text-bgl-muted uppercase tracking-wider font-semibold mb-1">Favorite Book</p>
+                    <p className="text-sm text-bgl-green italic line-clamp-1" title={member.favBook}>"{member.favBook}"</p>
+                </div>
+            )}
         </div>
     );
 }

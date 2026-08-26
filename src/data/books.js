@@ -8,11 +8,11 @@ export const clubData = {
     // Active members
     members: [
         { id: "sam", name: "Sam", avatar: "🌵", favBook: "Lonesome Dove", timesHosted: 2 },
-        { id: "furlong", name: "Furlong", avatar: "🧙", favBook: "HP and the Goblet of Fire", timesHosted: 2 },
-        { id: "annie", name: "Annie", avatar: "✨", favBook: "A Wrinkle in Time", timesHosted: 2 },
+        { id: "furlong", name: "Furlong", avatar: "🧙", favBook: "HP and the Goblet of Fire", timesHosted: 4 },
+        { id: "annie", name: "Annie", avatar: "✨", favBook: "A Wrinkle in Time", timesHosted: 4 },
         { id: "nick", name: "Nick", avatar: "🏔️", favBook: "The Prince of Tides", timesHosted: 3 },
         { id: "judge", name: "Judge", avatar: "⚖️", favBook: "The Pillars of the Earth", timesHosted: 3 },
-        { id: "thomas", name: "Thomas", avatar: "🐉", favBook: "The Hobbit", timesHosted: 2 },
+        { id: "thomas", name: "Thomas", avatar: "🐉", favBook: "The Hobbit", timesHosted: 4 },
         { id: "adrienne", name: "Adrienne", avatar: "🌙", favBook: "The Moon and Sixpence", timesHosted: 2 },
         { id: "casey", name: "Casey", avatar: "🌊", favBook: "Letting Go", timesHosted: 2 },
         { id: "matt", name: "Matt", avatar: "🐻", favBook: "Hugh Glass, Mountain Man", timesHosted: 2 },
@@ -25,8 +25,9 @@ export const clubData = {
     // Alumni members (no longer active but have ratings on record)
     alumni: [
         { id: "laney", name: "Laney", avatar: "📚", favBook: "To Kill a Mockingbird", timesHosted: 1 },
-        { id: "callie", name: "Callie", avatar: "🌻", favBook: "Demon Copperhead", timesHosted: 0 },
+        { id: "callie", name: "Callie", avatar: "🌻", favBook: "The Goldfinch", timesHosted: 0 },
         { id: "louisa", name: "Louisa", avatar: "🍃", favBook: "The Silent Patient", timesHosted: 0 },
+        { id: "tim", name: "Tim", avatar: "🎲", timesHosted: 0 },
     ],
 
     books: [
@@ -330,6 +331,38 @@ export const clubData = {
                 sam: 6.5, furlong: 8.0, annie: 8.0, judge: 7.5,
                 thomas: 7.5, adrienne: 7.5, casey: 8.5, matt: 7.5,
                 shay: 8.0, hannah: 8.0, louisa: 8.5
+            }
+        },
+        {
+            id: 20,
+            title: "Circe",
+            author: "Madeline Miller",
+            meetingNumber: 20,
+            nickname: "Abuse or Good Use",
+            meetingDate: "2026-07-22",
+            host: "Furlong & Annie",
+            location: "Roundtree Pool",
+            genre: "Historical Fiction",
+            ratings: {
+                furlong: 7.0, annie: 7.5, judge: 5.5, thomas: 5.0,
+                adrienne: 8.0, casey: 6.5, matt: 5.0, shay: 7.0,
+                hannah: 6.5, tim: 3.0
+            }
+        },
+        {
+            id: 21,
+            title: "There Is No Antimemetics Division",
+            author: "qntm",
+            meetingNumber: 21,
+            nickname: "TBD",
+            meetingDate: "2026-08-25",
+            host: "Thomas",
+            location: "Chautauqua",
+            genre: "Sci-Fi",
+            ratings: {
+                sam: 6.5, furlong: 5.0, annie: 5.5, thomas: 5.5,
+                adrienne: 6.0, casey: 4.5, matt: 6.0, shay: 3.0,
+                hannah: 5.5, freddie: 6.0
             }
         }
     ],

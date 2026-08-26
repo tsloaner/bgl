@@ -70,7 +70,9 @@ export default function MemberModal({ member, books, isAlumni = false, onClose }
                         <h2 className="font-display text-3xl sm:text-4xl text-bgl-green leading-none mb-2">
                             {member.name} {isAlumni && <span className="text-[10px] sm:text-sm uppercase tracking-wider text-bgl-muted bg-bgl-muted/10 px-2 py-1 rounded-md align-middle ml-2">Alumni</span>}
                         </h2>
-                        <p className="text-bgl-muted italic text-sm sm:text-base mb-4 sm:mb-2 line-clamp-1">"{member.favBook}" outside the club</p>
+                        {member.favBook && (
+                            <p className="text-bgl-muted italic text-sm sm:text-base mb-4 sm:mb-2 line-clamp-1">"{member.favBook}" outside the club</p>
+                        )}
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4 mt-2">
                             <span className="px-3 py-1.5 bg-white border border-bgl-muted/10 rounded-lg text-xs sm:text-sm font-semibold text-bgl-green whitespace-nowrap">
                                 📚 {ratersCount} Books Rated
