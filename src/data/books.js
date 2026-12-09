@@ -13,7 +13,7 @@ export const clubData = {
         { id: "nick", name: "Nick", avatar: "🏔️", favBook: "The Prince of Tides", timesHosted: 3 },
         { id: "judge", name: "Judge", avatar: "⚖️", favBook: "The Pillars of the Earth", timesHosted: 3 },
         { id: "thomas", name: "Thomas", avatar: "🐉", favBook: "The Hobbit", timesHosted: 4 },
-        { id: "adrienne", name: "Adrienne", avatar: "🌙", favBook: "The Moon and Sixpence", timesHosted: 2 },
+        { id: "adrienne", name: "Adrienne", avatar: "🌙", favBook: "The Moon and Sixpence", timesHosted: 3 },
         { id: "casey", name: "Casey", avatar: "🌊", favBook: "Letting Go", timesHosted: 3 },
         { id: "matt", name: "Matt", avatar: "🐻", favBook: "Hugh Glass, Mountain Man", timesHosted: 2 },
         { id: "shay", name: "Shay", avatar: "🌶️", favBook: "The Hot Zone", timesHosted: 2 },
@@ -377,6 +377,20 @@ export const clubData = {
             genre: "Thriller",
             ratings: {
                 judge: 6.0, casey: 7.5, hannah: 7.5
+            }
+        },
+        {
+            id: 23,
+            title: "The Wager",
+            author: "David Grann",
+            meetingNumber: 23,
+            nickname: "TBD",
+            meetingDate: "2026-12-08",
+            host: "Adrienne",
+            location: "Adrienne's House",
+            genre: "Nonfiction",
+            ratings: {
+                sam: 6.5, nick: 8.5, thomas: 8.0, adrienne: 8.0, matt: 8.5
             }
         }
     ],
