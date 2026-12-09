@@ -18,12 +18,12 @@ export const clubData = {
         { id: "matt", name: "Matt", avatar: "🐻", favBook: "Hugh Glass, Mountain Man", timesHosted: 2 },
         { id: "shay", name: "Shay", avatar: "🌶️", favBook: "The Hot Zone", timesHosted: 2 },
         { id: "hannah", name: "Hannah", avatar: "🎭", favBook: "The Song of Achilles", timesHosted: 2 },
-        { id: "freddie", name: "Freddie", avatar: "🎸", favBook: "Lonesome Dove", timesHosted: 1 },
-        { id: "jake", name: "Jake", avatar: "🚀", favBook: "The Hitchhiker's Guide to the Galaxy", timesHosted: 1 },
     ],
 
     // Alumni members (no longer active but have ratings on record)
     alumni: [
+        { id: "freddie", name: "Freddie", avatar: "🎸", favBook: "Lonesome Dove", timesHosted: 1 },
+        { id: "jake", name: "Jake", avatar: "🚀", favBook: "The Hitchhiker's Guide to the Galaxy", timesHosted: 1 },
         { id: "laney", name: "Laney", avatar: "📚", favBook: "To Kill a Mockingbird", timesHosted: 1 },
         { id: "callie", name: "Callie", avatar: "🌻", favBook: "The Goldfinch", timesHosted: 0 },
         { id: "louisa", name: "Louisa", avatar: "🍃", favBook: "The Silent Patient", timesHosted: 0 },
