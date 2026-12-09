@@ -14,10 +14,10 @@ export const clubData = {
         { id: "judge", name: "Judge", avatar: "⚖️", favBook: "The Pillars of the Earth", timesHosted: 3 },
         { id: "thomas", name: "Thomas", avatar: "🐉", favBook: "The Hobbit", timesHosted: 4 },
         { id: "adrienne", name: "Adrienne", avatar: "🌙", favBook: "The Moon and Sixpence", timesHosted: 2 },
-        { id: "casey", name: "Casey", avatar: "🌊", favBook: "Letting Go", timesHosted: 2 },
+        { id: "casey", name: "Casey", avatar: "🌊", favBook: "Letting Go", timesHosted: 3 },
         { id: "matt", name: "Matt", avatar: "🐻", favBook: "Hugh Glass, Mountain Man", timesHosted: 2 },
         { id: "shay", name: "Shay", avatar: "🌶️", favBook: "The Hot Zone", timesHosted: 2 },
-        { id: "hannah", name: "Hannah", avatar: "🎭", favBook: "The Song of Achilles", timesHosted: 1 },
+        { id: "hannah", name: "Hannah", avatar: "🎭", favBook: "The Song of Achilles", timesHosted: 2 },
         { id: "freddie", name: "Freddie", avatar: "🎸", favBook: "Lonesome Dove", timesHosted: 1 },
         { id: "jake", name: "Jake", avatar: "🚀", favBook: "The Hitchhiker's Guide to the Galaxy", timesHosted: 1 },
     ],
@@ -363,6 +363,20 @@ export const clubData = {
                 sam: 6.5, furlong: 5.0, annie: 5.5, thomas: 5.5,
                 adrienne: 6.0, casey: 4.5, matt: 6.0, shay: 3.0,
                 hannah: 5.5, freddie: 6.0
+            }
+        },
+        {
+            id: 22,
+            title: "Mad Mabel",
+            author: "Sally Hepworth",
+            meetingNumber: 22,
+            nickname: "TBD",
+            meetingDate: "2026-10-13",
+            host: "Casey & Hannah",
+            location: "Casey's House",
+            genre: "Thriller",
+            ratings: {
+                judge: 6.0, casey: 7.5, hannah: 7.5
             }
         }
     ],
